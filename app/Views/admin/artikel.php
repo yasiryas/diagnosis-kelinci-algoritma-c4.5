@@ -23,14 +23,14 @@
             <?php endif; ?>
             <div class="row justify-content-between align-items-center mb-3">
                 <div class="col-md-4 mb-2 mb-md-0">
-                    <button class="btn btn-primary btn-tambah-artikel" data-toggle="modal">
+                    <button class="btn btn-primary btn-tambah-artikel">
                         <i class="fas fa-plus mr-1"></i> Tambah
                     </button>
                 </div>
                 <div class="col-md-5">
                     <form action="" method="GET" data-live-search data-page-param="page">
                         <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Cari artikel" name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                            <input type="text" class="form-control" placeholder="Cari artikel" aria-label="Cari artikel" name="keyword" value="<?= esc($keyword ?? ''); ?>">
                             <div class="input-group-append">
                                 <button class="btn btn-outline-secondary" type="submit" name="submit">Cari</button>
                                 <?php if (!empty($keyword)) : ?>

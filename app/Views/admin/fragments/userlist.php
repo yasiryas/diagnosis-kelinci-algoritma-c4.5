@@ -14,15 +14,15 @@
             foreach ($users as $user) : ?>
                 <tr>
                     <th scope="row"><?= $i++; ?></th>
-                    <td><?= $user['username']; ?></td>
-                    <td><?= $user['email'] ?></td>
+                    <td><?= esc($user['username']); ?></td>
+                    <td><?= esc($user['email']); ?></td>
                     <td>
-                        <span class="badge badge-<?= ($user['name'] == 'admin') ? 'success' : 'warning'; ?> px-3 py-2">
+                        <span class="badge badge-<?= ((string) $user['name'] === 'admin') ? 'success' : 'warning'; ?> px-3 py-2">
                             <?= esc($user['name']); ?>
                         </span>
                     </td>
                     <td>
-                        <a href="<?= base_url('admin/detail/' . $user['userid']); ?>" class="btn btn-info">detail</a>
+                        <a href="<?= base_url('admin/detail/' . (int) $user['userid']); ?>" class="btn btn-info">detail</a>
                     </td>
                 </tr>
             <?php endforeach; ?>

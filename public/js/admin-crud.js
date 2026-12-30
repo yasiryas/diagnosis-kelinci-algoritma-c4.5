@@ -15,6 +15,7 @@
 
         document.querySelectorAll('input[name="' + csrfName + '"]').forEach(function (input) {
             input.value = token;
+            input.defaultValue = token;
         });
     }
 

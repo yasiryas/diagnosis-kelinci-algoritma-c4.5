@@ -14,10 +14,11 @@
                         <input type="hidden" name="kategori" value="<?= esc($currentCategory, 'attr'); ?>">
                     <?php endif; ?>
                     <div class="input-group">
-                        <input type="text" class="form-control form-control-sm" placeholder="Cari artikel..." name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                        <label class="sr-only" for="artikel-search">Cari artikel</label>
+                        <input type="text" id="artikel-search" class="form-control form-control-sm" placeholder="Cari artikel..." name="keyword" value="<?= esc($keyword ?? ''); ?>">
                         <div class="input-group-append">
-                            <button class="btn btn-primary btn-sm" type="submit">
-                                <i class="fas fa-search"></i>
+                            <button class="btn btn-primary btn-sm" type="submit" aria-label="Cari artikel">
+                                <i class="fas fa-search" aria-hidden="true"></i>
                             </button>
                         </div>
                     </div>
@@ -60,7 +61,7 @@
                         <article class="card shadow-sm h-100 border-0 dk-article-card" style="border-radius: 10px; overflow: hidden; transition: transform 0.2s ease, box-shadow 0.2s ease;">
                             <?php if (!empty($item['gambar'])) : ?>
                                 <div style="height: 180px; overflow: hidden; background: #eef2f7;">
-                                    <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="<?= esc($item['judul'], 'attr'); ?>" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" referrerpolicy="no-referrer">
+                                    <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="<?= esc($item['judul'], 'attr'); ?>" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='<?= base_url('img/artikel-placeholder.svg'); ?>';">
                                 </div>
                             <?php else : ?>
                                 <div class="d-flex align-items-center justify-content-center bg-light text-muted" style="height: 180px;">
@@ -73,7 +74,7 @@
                                         <?= esc($item['nama_kategori'] ?? 'Panduan'); ?>
                                     </span>
                                     <small class="text-muted">
-                                        <?= !empty($item['published_at']) ? date('d M Y', strtotime($item['published_at'])) : ''; ?>
+                                        <?= !empty($item['published_at']) ? tanggal_indo($item['published_at']) : ''; ?>
                                     </small>
                                 </div>
                                 <h2 class="h5 card-title font-weight-bold mb-2">

@@ -15,22 +15,18 @@
 
             <!-- jumbotron -->
             <div class="jumbotron">
-                <h1 class="display-4"><?= $title; ?></h1>
-                <?php //foreach ($hasil as $h) :
-                ?>
-                <p class="lead">Gejala yang dialami : <b><?= $gejala; ?></b></p>
-                <h5>Kelinci anda mengidap penyakit <b><?= $hasil->penyakit; ?></b></h5>
-                <?php // endforeach;
-                ?>
+                <h1 class="display-4"><?= esc($title); ?></h1>
+                <p class="lead">Gejala yang dialami : <b><?= esc($gejala); ?></b></p>
+                <h5>Kelinci anda mengidap penyakit <b><?= esc($hasil->penyakit); ?></b></h5>
                 <hr class="my-4">
                 <p>Dari hasil diagnosis kami memberikan saran solusi sebagai berikut:
                     <br>
-                    <?= $hasil->solusi; ?>
+                    <?= nl2br(esc((string) $hasil->solusi)); ?>
                     <br>
                     <hr class="my-3">
                     Untuk mempercepat penyembuhan, kelinci anda dapat diberikan obat:
                     <br>
-                    <?= $hasil->obat; ?>
+                    <?= nl2br(esc((string) $hasil->obat)); ?>
                     <hr class="my-3">
                 </p><br>
                 <p class="lead">

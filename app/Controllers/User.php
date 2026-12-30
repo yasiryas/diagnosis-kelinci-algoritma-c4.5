@@ -77,7 +77,7 @@ class User extends BaseController
 
     public function profile()
     {
-        $data['title'] = 'My Profile';
+        $data['title'] = 'Profil Saya';
 
         $this->builder->select('users.id as userid, username, email, name, fullname, user_image');
         $this->builder->join('auth_groups_users', 'auth_groups_users.user_id = users.id');
@@ -93,7 +93,7 @@ class User extends BaseController
     public function edit()
     {
         $data = [
-            'title' => 'Edit Profile',
+            'title' => 'Edit Profil',
             'validation' => \Config\Services::validation(),
         ];
 
@@ -102,7 +102,7 @@ class User extends BaseController
 
     public function changePassword()
     {
-        $data['title'] = 'Change Password';
+        $data['title'] = 'Ganti Password';
         return view('user/changepassword', $data);
     }
 

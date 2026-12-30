@@ -14,7 +14,7 @@ $passwordError = session('errors.password');
             <div class="card shadow-lg border-0 rounded-lg mt-5">
                 <div class="card-body p-5">
                     <div class="text-center mb-4">
-                        <img src="<?= base_url('img/rabbit.svg'); ?>" alt="" aria-hidden="true" class="logo" style="width: 80px;">
+                        <img src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="" aria-hidden="true" class="logo" style="width: 80px;">
                         <h1 class="h4 text-gray-900 mb-4">Masuk ke Sistem Diagnosis Penyakit Kelinci</h1>
                     </div>
 

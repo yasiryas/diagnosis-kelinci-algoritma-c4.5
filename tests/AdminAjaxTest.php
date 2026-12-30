@@ -33,6 +33,12 @@ final class AdminAjaxTest
         expectTrue(strpos($source, 'csrf_hash()') !== false, 'Helper AJAX harus membaca csrf_hash().');
     }
 
+    public function testAjaxCsrfRefreshSurvivesFormReset(): void
+    {
+        $source = (string) file_get_contents(APP_ROOT . '/public/js/admin-crud.js');
+        expectTrue(strpos($source, 'input.defaultValue = token') !== false, 'refreshCsrf harus memperbarui defaultValue agar reset form tidak memakai token lama.');
+    }
+
     public function testAdminNonAjaxFallbackStillRedirects(): void
     {
         $source = (string) file_get_contents(APP_ROOT . '/app/Controllers/Admin.php');

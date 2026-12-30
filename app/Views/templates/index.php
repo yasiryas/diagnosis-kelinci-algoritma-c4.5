@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
 
@@ -10,7 +10,7 @@
     <meta name="author" content="">
     <meta name="csrf-token" content="<?= csrf_hash(); ?>">
 
-    <title><?= $title; ?></title>
+    <title><?= esc($title ?? 'Dashboard'); ?></title>
 
     <!-- Custom fonts for this template-->
     <link href="<?= base_url(); ?>/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -70,11 +70,6 @@
 
 
 
-    <!-- Modal diagnosis -->
-    <?= $this->include('templates/modal'); ?>
-
-
-
     <!-- Bootstrap core JavaScript-->
     <script src="<?= base_url(); ?>/vendor/jquery/jquery.min.js"></script>
     <script src="<?= base_url(); ?>/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -85,6 +80,10 @@
     <!-- Custom scripts for all pages-->
     <script src="<?= base_url(); ?>/js/sb-admin-2.min.js"></script>
     <script src="<?= base_url(); ?>/js/admin-crud.js"></script>
+
+    <!-- Modal harus dimuat setelah jQuery agar handler-nya terpasang -->
+    <?= $this->include('templates/modal'); ?>
+
     <?= $this->renderSection('scripts'); ?>
 
     <script>

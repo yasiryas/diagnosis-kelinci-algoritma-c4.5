@@ -21,11 +21,14 @@ class gejalaModel extends Model
         return $builder;
     }
 
-    public function validateGejala($kategori, $gejala)
+    public function validateGejala($kategori, $gejala, $excludeId = null)
     {
         $builder = $this->table('data_gejala');
         $builder->where('kategori', $kategori);
         $builder->where('gejala', $gejala);
+        if ($excludeId !== null && $excludeId !== '') {
+            $builder->where('id_gejala !=', (int) $excludeId);
+        }
 
         return $builder;
     }

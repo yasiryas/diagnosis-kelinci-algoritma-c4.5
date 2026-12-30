@@ -18,7 +18,7 @@
     <header class="sticky-top dk-public-header">
         <a class="dk-public-brand" href="<?= base_url('/'); ?>">
             <span class="dk-public-brand-mark">
-                <img src="<?= base_url('img/rabbit.svg'); ?>" alt="" aria-hidden="true">
+                <img src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="" aria-hidden="true">
             </span>
             <span>Diagnosis Kelinci</span>
         </a>
@@ -57,7 +57,7 @@
                         <span class="badge badge-light px-2 py-1 font-weight-bold">C4.5</span>
                     </div>
                     <div class="card-body">
-                        <img class="dk-hero-rabbit" src="<?= base_url('img/rabbit.svg'); ?>" alt="" aria-hidden="true">
+                        <img class="dk-hero-rabbit" src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="" aria-hidden="true">
                         <div class="mt-4 pt-3 border-top">
                             <p class="mb-2"><strong>Gejala</strong> — pilih tanda klinis yang dialami kelinci.</p>
                             <p class="mb-2"><strong>C4.5</strong> — aturan pohon keputusan menilai kombinasi gejala.</p>
@@ -167,7 +167,7 @@
                     <article class="dk-info-card card p-0 overflow-hidden">
                         <?php if (!empty($item['gambar'])) : ?>
                             <div class="dk-card-media">
-                                <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="" class="card-img-top" loading="lazy" width="600" height="400" referrerpolicy="no-referrer">
+                                <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="" class="card-img-top" loading="lazy" width="600" height="400" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='<?= base_url('img/artikel-placeholder.svg'); ?>';">
                             </div>
                         <?php endif; ?>
                         <div class="card-body">

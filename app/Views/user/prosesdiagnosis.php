@@ -22,9 +22,9 @@
                 <h5 class="card-title">Pilih gejala sesuai yang dialami kelinci anda!</h5>
                 <?php foreach ($gejala as $g) : ?>
                     <div class="form-check mb-2">
-                        <input class="form-check-input" type="checkbox" value="<?= $g['id_gejala']; ?>" name="gejala[]" id="gejala-<?= $g['id_gejala']; ?>">
-                        <label class="form-check-label" for="gejala-<?= $g['id_gejala']; ?>">
-                            <?= $g['kategori']; ?> <?= $g['gejala']; ?>
+                        <input class="form-check-input" type="checkbox" value="<?= esc((string) $g['id_gejala'], 'attr'); ?>" name="gejala[]" id="gejala-<?= esc((string) $g['id_gejala'], 'attr'); ?>">
+                        <label class="form-check-label" for="gejala-<?= esc((string) $g['id_gejala'], 'attr'); ?>">
+                            <?= esc($g['kategori']); ?> <?= esc($g['gejala']); ?>
                         </label>
                     </div>
                 <?php endforeach; ?>

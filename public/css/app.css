@@ -324,7 +324,6 @@
     padding: 1.25rem;
     box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.08);
     transition: transform 0.15s ease, box-shadow 0.15s ease;
-    cursor: pointer;
 }
 
 .dk-info-card:hover {
@@ -495,7 +494,8 @@
 
     .dk-public-nav {
         width: 100%;
-        justify-content: space-between;
+        justify-content: flex-start;
+        gap: 0.75rem 1rem;
     }
 
     .dk-hero {
@@ -693,21 +693,30 @@
     color: #fff;
 }
 
+.dk-footer-complex .text-muted {
+    color: #cbd5e1 !important;
+}
+
+.dk-footer-brand img,
+.sidebar-brand-icon img {
+    filter: brightness(0) invert(1);
+}
+
 .dk-footer-brand h4 {
-    color: var(--dk-primary-dark);
+    color: #f8fafc;
     font-weight: 800;
     font-size: 1.15rem;
     margin-bottom: 0.75rem;
 }
 
 .dk-footer-brand p {
-    color: var(--dk-muted);
+    color: #cbd5e1;
     font-size: 0.85rem;
     line-height: 1.6;
 }
 
 .dk-footer-col h5 {
-    color: var(--dk-ink);
+    color: #f8fafc;
     font-weight: 700;
     font-size: 0.95rem;
     margin-bottom: 1rem;
@@ -724,7 +733,7 @@
 }
 
 .dk-footer-col ul li a {
-    color: var(--dk-muted);
+    color: #cbd5e1;
     font-size: 0.85rem;
     text-decoration: none;
     transition: color 0.15s ease;
@@ -738,26 +747,26 @@
     max-width: 1100px;
     margin: 2.5rem auto 0;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--dk-line);
+    border-top: 1px solid #2d3748;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
-    color: var(--dk-muted);
+    color: #cbd5e1;
     font-size: 0.8rem;
 }
 
 @media (max-width: 768px) {
     .dk-highlights-bar {
-        margin: 1rem 1rem 2rem;
+        margin: 0;
     }
     .dk-footer-inner {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
     .dk-cta-banner {
-        margin: 2rem 1rem;
+        margin: 0;
         padding: 2.5rem 1.25rem;
     }
 }

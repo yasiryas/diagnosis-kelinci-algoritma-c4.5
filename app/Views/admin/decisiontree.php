@@ -13,7 +13,7 @@
                 <div class="col-md-5">
                     <form action="" method="GET" data-live-search data-page-param="page_decision_tree">
                         <div class="input-group mb-3">
-                            <input type="text" class="form-control" placeholder="Cari pohon keputusan" name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                            <input type="text" class="form-control" placeholder="Cari pohon keputusan" aria-label="Cari pohon keputusan" name="keyword" value="<?= esc($keyword ?? ''); ?>">
                             <div class="input-group-append"><button class="btn btn-outline-secondary" type="submit">Cari</button></div>
 
                         </div>

@@ -24,7 +24,7 @@
                     <div class="col-mb-auto">
                         <form action="" method="GET" data-live-search data-page-param="page_penyakit">
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" placeholder="Cari penyakit" name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                                <input type="text" class="form-control" placeholder="Cari penyakit" aria-label="Cari penyakit" name="keyword" value="<?= esc($keyword ?? ''); ?>">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="submit" name="submit">Search</button>
                                 </div>

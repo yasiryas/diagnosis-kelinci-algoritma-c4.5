@@ -26,7 +26,7 @@
             <article class="card shadow-sm border-0 overflow-hidden" style="border-radius: 12px;">
                 <?php if (!empty($item['gambar'])) : ?>
                     <div style="max-height: 400px; overflow: hidden; background: #eef2f7;">
-                        <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="<?= esc($item['judul'], 'attr'); ?>" style="width: 100%; height: auto; object-fit: cover;" referrerpolicy="no-referrer">
+                        <img src="<?= esc($item['gambar'], 'attr'); ?>" alt="<?= esc($item['judul'], 'attr'); ?>" style="width: 100%; height: auto; object-fit: cover;" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='<?= base_url('img/artikel-placeholder.svg'); ?>';">
                     </div>
                 <?php endif; ?>
                 <div class="card-body p-4 p-md-5">
@@ -36,7 +36,7 @@
                         </span>
                         <?php if (!empty($item['published_at'])) : ?>
                             <span class="text-muted small">
-                                <i class="far fa-calendar-alt mr-1"></i><?= date('d F Y', strtotime($item['published_at'])); ?>
+                                <i class="far fa-calendar-alt mr-1"></i><?= tanggal_indo($item['published_at']); ?>
                             </span>
                         <?php endif; ?>
                     </div>

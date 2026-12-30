@@ -13,3 +13,29 @@
  *
  * @link: https://codeigniter4.github.io/CodeIgniter4/
  */
+
+if (! function_exists('tanggal_indo')) {
+    /**
+     * Format a date as an Indonesian long date, e.g. "28 November 2026".
+     */
+    function tanggal_indo(?string $date, bool $withDay = true): string
+    {
+        if (empty($date)) {
+            return '';
+        }
+
+        $timestamp = strtotime($date);
+        if ($timestamp === false) {
+            return '';
+        }
+
+        $months = [
+            1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+        ];
+
+        $day = $withDay ? date('d', $timestamp) . ' ' : '';
+
+        return $day . $months[(int) date('n', $timestamp)] . ' ' . date('Y', $timestamp);
+    }
+}

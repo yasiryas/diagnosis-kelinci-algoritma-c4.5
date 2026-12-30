@@ -4,7 +4,8 @@
 <?php
 $gejalaByKategori = [];
 foreach ($gejala as $g) {
-    $gejalaByKategori[$g['kategori']][] = $g;
+    $kategori = trim((string) $g['kategori']);
+    $gejalaByKategori[$kategori][] = $g;
 }
 ?>
 <section class="diagnosis-page diagnosis-form-page" aria-labelledby="diagnosis-title">

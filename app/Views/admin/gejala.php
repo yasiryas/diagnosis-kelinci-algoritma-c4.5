@@ -15,7 +15,7 @@
             <div class="row justify-content-between">
                 <div class="col-6">
                     <div class="form-group mb-3">
-                        <button class="btn btn-primary btn-tambah-gejala" data-toggle="modal">
+                        <button class="btn btn-primary btn-tambah-gejala">
                             Tambah
                         </button>
                     </div>
@@ -24,7 +24,7 @@
                     <div class="col-mb-auto">
                         <form action="" method="GET" data-live-search data-page-param="page_gejala">
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" placeholder="Cari gejala" name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                                <input type="text" class="form-control" placeholder="Cari gejala" aria-label="Cari gejala" name="keyword" value="<?= esc($keyword ?? ''); ?>">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="submit" name="submit">Search</button>
                                 </div>

@@ -11,30 +11,28 @@
     <link href="<?= base_url('css/app.css'); ?>" rel="stylesheet">
 </head>
 <body class="bg-light">
-    <header class="site-header bg-white border-bottom sticky-top shadow-sm">
-        <div class="container py-2 d-flex align-items-center justify-content-between">
-            <a class="brand d-flex align-items-center font-weight-bold text-primary text-decoration-none" href="<?= base_url('/'); ?>">
-                <img src="<?= base_url('img/rabbit.svg'); ?>" alt="" class="mr-2" width="30" height="30">
-                <span>Diagnosis Kelinci</span>
-            </a>
-            <nav class="d-flex align-items-center">
-                <a class="nav-link text-dark font-weight-bold d-none d-md-inline-block mr-2" href="<?= base_url('/'); ?>">Beranda</a>
-                <a class="nav-link text-primary font-weight-bold d-none d-md-inline-block mr-2" href="<?= base_url('artikel'); ?>">Artikel</a>
-                <a class="btn btn-primary btn-sm mr-2" href="<?= base_url('mulai-diagnosis'); ?>">
-                    <i class="fas fa-stethoscope mr-1"></i> Mulai Diagnosis
-                </a>
-                <?php if (function_exists('logged_in') && logged_in()) : ?>
-                    <a class="btn btn-outline-secondary btn-sm" href="<?= base_url('user'); ?>">
-                        <i class="fas fa-tachometer-alt mr-1"></i> Dashboard
-                    </a>
-                <?php else : ?>
-                    <a class="btn btn-outline-secondary btn-sm" href="<?= base_url('login'); ?>">Masuk</a>
-                <?php endif; ?>
-            </nav>
-        </div>
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+
+    <header class="dk-public-header">
+        <a class="dk-public-brand" href="<?= base_url('/'); ?>">
+            <span class="dk-public-brand-mark">
+                <img src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="" aria-hidden="true">
+            </span>
+            <span>Diagnosis Kelinci</span>
+        </a>
+        <nav class="dk-public-nav" aria-label="Navigasi utama">
+            <a href="<?= base_url('/'); ?>">Beranda</a>
+            <a href="<?= base_url('artikel'); ?>">Artikel</a>
+            <a href="<?= base_url('mulai-diagnosis'); ?>">Diagnosis</a>
+            <?php if (function_exists('logged_in') && logged_in()) : ?>
+                <a class="dk-btn-outline" href="<?= base_url('user'); ?>">Dashboard</a>
+            <?php else : ?>
+                <a class="dk-btn-outline" href="<?= base_url('login'); ?>">Masuk</a>
+            <?php endif; ?>
+        </nav>
     </header>
 
-    <main class="container py-4 py-md-5">
+    <main id="main" tabindex="-1" class="container py-4 py-md-5">
         <?= $this->renderSection('page-content'); ?>
     </main>
 
@@ -42,7 +40,7 @@
         <div class="dk-footer-inner">
             <div class="dk-footer-brand">
                 <div class="d-flex align-items-center mb-2">
-                    <img src="<?= base_url('img/rabbit.svg'); ?>" alt="" style="width: 28px; height: 28px;" class="mr-2">
+                    <img src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="" style="width: 28px; height: 28px;" class="mr-2">
                     <h4 class="mb-0">Diagnosis Kelinci</h4>
                 </div>
                 <p>Sistem pakar pendukung keputusan diagnosis penyakit kelinci menggunakan algoritma klasifikasi pohon keputusan C4.5.</p>

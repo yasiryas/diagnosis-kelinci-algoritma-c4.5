@@ -13,13 +13,13 @@
             foreach ($gejala as $g) : ?>
                 <tr>
                     <th scope="row"><?= $i++; ?></th>
-                    <td><?= $g['kategori']; ?></td>
-                    <td><?= $g['gejala']; ?></td>
+                    <td><?= esc($g['kategori']); ?></td>
+                    <td><?= esc($g['gejala']); ?></td>
                     <td>
-                        <a href="#" class="btn btn-info btn-sm btn-edit-gejala" data-id="<?= $g['id_gejala']; ?>" data-kategori="<?= $g['kategori'] ?>" data-gejala="<?= $g['gejala'] ?>">
+                        <a href="#" class="btn btn-info btn-sm btn-edit-gejala" data-id="<?= esc((string) $g['id_gejala'], 'attr'); ?>" data-kategori="<?= esc($g['kategori'], 'attr') ?>" data-gejala="<?= esc($g['gejala'], 'attr') ?>">
                             Ubah
                         </a>
-                        <a href="#" class="btn btn-danger btn-sm btn-delete" data-id="<?= $g['id_gejala']; ?>" data-kategori="<?= $g['kategori'] ?>" data-gejala="<?= $g['gejala'] ?>">
+                        <a href="#" class="btn btn-danger btn-sm btn-delete" data-id="<?= esc((string) $g['id_gejala'], 'attr'); ?>" data-kategori="<?= esc($g['kategori'], 'attr') ?>" data-gejala="<?= esc($g['gejala'], 'attr') ?>">
                             Hapus
                         </a>
                     </td>

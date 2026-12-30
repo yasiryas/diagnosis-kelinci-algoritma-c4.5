@@ -144,13 +144,14 @@ final class UiUsabilityTest
         $source = (string) file_get_contents(APP_ROOT . '/app/Views/user/prosesdiagnosis.php');
 
         expectTrue(
-            strpos($source, 'id="gejala-<?= $g[\'id_gejala\']; ?>"') !== false,
+            preg_match('/id="gejala-<\?=\s*[^?]+\?>/', $source, $idMatch) === 1,
             'Checkbox diagnosis harus memakai id unik per gejala.'
         );
         expectTrue(
-            strpos($source, 'for="gejala-<?= $g[\'id_gejala\']; ?>"') !== false,
+            preg_match('/for="gejala-<\?=\s*[^?]+\?>/', $source, $forMatch) === 1,
             'Label diagnosis harus mengarah ke id checkbox yang sama.'
         );
+        expectSame($idMatch[0], str_replace('for=', 'id=', $forMatch[0]), 'Label dan checkbox harus memakai expression ID yang sama.');
     }
 
     public function testPasswordChangeUsesModal(): void

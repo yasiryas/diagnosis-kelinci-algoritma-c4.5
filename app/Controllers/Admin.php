@@ -59,7 +59,7 @@ class Admin extends BaseController
 
     public function profile()
     {
-        $data['title'] = 'My Profile';
+        $data['title'] = 'Profil Saya';
         return view('admin/profile', $data);
     }
 
@@ -76,7 +76,7 @@ class Admin extends BaseController
 
         $page = 8;
         $data = [
-            'title' => 'User List',
+            'title' => 'Daftar Pengguna',
             'users' => $users->select('users.id as userid, username, email, name')->join('auth_groups_users', 'auth_groups_users.user_id = users.id')->join('auth_groups', 'auth_groups.id = auth_groups_users.group_id')->paginate($page, 'users'),
             'pager' => $this->listModel->pager,
             'currentPage' => $currentPage,
@@ -162,7 +162,7 @@ class Admin extends BaseController
         $kategori = $this->request->getVar('kategori');
 
         if ($kategori || $gejala) {
-            $val = $this->gejalaModel->validateGejala($kategori, $gejala);
+            $val = $this->gejalaModel->validateGejala($kategori, $gejala, $idGejala);
             if ($val->countAllResults() > 0) {
                 if ($this->request->isAJAX()) {
                     return $this->ajaxResponse(['message' => 'Gejala sudah ada!', 'errors' => ['gejala' => 'Gejala sudah ada!']], 422);
@@ -553,9 +553,32 @@ class Admin extends BaseController
 
         $gambar = trim((string) $this->request->getVar('gambar'));
         $fileGambar = $this->request->getFile('gambar_file');
-        if ($fileGambar !== null && $fileGambar->isValid() && !$fileGambar->hasMoved()) {
+        if ($fileGambar !== null && $fileGambar->getError() !== UPLOAD_ERR_NO_FILE) {
+            if (! $this->validate([
+                'gambar_file' => [
+                    'label' => 'Gambar',
+                    'rules' => 'is_image[gambar_file]|mime_in[gambar_file,image/jpg,image/jpeg,image/png,image/webp]|max_size[gambar_file,2048]|ext_in[gambar_file,jpg,jpeg,png,webp]',
+                    'errors' => [
+                        'is_image' => 'File harus berupa gambar.',
+                        'mime_in' => 'Format gambar harus JPG, PNG, atau WebP.',
+                        'max_size' => 'Ukuran gambar maksimal 2 MB.',
+                        'ext_in' => 'Ekstensi gambar tidak diizinkan.',
+                    ],
+                ],
+            ])) {
+                $message = $this->validator ? (string) $this->validator->getError('gambar_file') : 'Gambar tidak valid.';
+                if ($this->request->isAJAX()) {
+                    return $this->ajaxResponse(['message' => $message, 'errors' => $this->validator ? $this->validator->getErrors() : []], 422);
+                }
+                session()->setFlashdata('erorr', $message);
+                return redirect()->to('admin/artikel')->withInput();
+            }
+            $uploadPath = FCPATH . 'uploads/artikel';
+            if (! is_dir($uploadPath)) {
+                mkdir($uploadPath, 0775, true);
+            }
             $newName = $fileGambar->getRandomName();
-            $fileGambar->move(FCPATH . 'uploads/artikel', $newName);
+            $fileGambar->move($uploadPath, $newName);
             $gambar = base_url('uploads/artikel/' . $newName);
         }
 
@@ -619,9 +642,32 @@ class Admin extends BaseController
         $existing = $this->artikelModel->findById($id);
         $gambar = trim((string) $this->request->getVar('gambar'));
         $fileGambar = $this->request->getFile('gambar_file');
-        if ($fileGambar !== null && $fileGambar->isValid() && !$fileGambar->hasMoved()) {
+        if ($fileGambar !== null && $fileGambar->getError() !== UPLOAD_ERR_NO_FILE) {
+            if (! $this->validate([
+                'gambar_file' => [
+                    'label' => 'Gambar',
+                    'rules' => 'is_image[gambar_file]|mime_in[gambar_file,image/jpg,image/jpeg,image/png,image/webp]|max_size[gambar_file,2048]|ext_in[gambar_file,jpg,jpeg,png,webp]',
+                    'errors' => [
+                        'is_image' => 'File harus berupa gambar.',
+                        'mime_in' => 'Format gambar harus JPG, PNG, atau WebP.',
+                        'max_size' => 'Ukuran gambar maksimal 2 MB.',
+                        'ext_in' => 'Ekstensi gambar tidak diizinkan.',
+                    ],
+                ],
+            ])) {
+                $message = $this->validator ? (string) $this->validator->getError('gambar_file') : 'Gambar tidak valid.';
+                if ($this->request->isAJAX()) {
+                    return $this->ajaxResponse(['message' => $message, 'errors' => $this->validator ? $this->validator->getErrors() : []], 422);
+                }
+                session()->setFlashdata('update erorr', $message);
+                return redirect()->to('admin/artikel')->withInput();
+            }
+            $uploadPath = FCPATH . 'uploads/artikel';
+            if (! is_dir($uploadPath)) {
+                mkdir($uploadPath, 0775, true);
+            }
             $newName = $fileGambar->getRandomName();
-            $fileGambar->move(FCPATH . 'uploads/artikel', $newName);
+            $fileGambar->move($uploadPath, $newName);
             $gambar = base_url('uploads/artikel/' . $newName);
         } elseif ($gambar === '' && !empty($existing['gambar'])) {
             $gambar = $existing['gambar'];

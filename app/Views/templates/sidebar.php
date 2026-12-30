@@ -3,7 +3,7 @@
      <!-- Sidebar - Brand -->
      <a class="sidebar-brand d-flex align-items-center justify-content-center" href="<?= base_url(in_groups('admin') ? 'admin' : 'user'); ?>">
          <div class="sidebar-brand-icon rotate-n-15">
-             <img src="<?= base_url('img/rabbit.svg'); ?>" alt="">
+             <img src="<?= base_url('img/rabbit-mark.svg'); ?>" alt="">
          </div>
          <div class="sidebar-brand-text mx-3">Diagnosis Kelinci</div>
      </a>
@@ -25,17 +25,17 @@
          </li>
 
          <!-- Nav Item - User List -->
-         <li class="nav-item <?= ($title == 'User List') ? 'active' : ''; ?>">
+         <li class="nav-item <?= ($title == 'Daftar Pengguna') ? 'active' : ''; ?>">
              <a class="nav-link" href="<?= base_url('admin/userlist'); ?>">
                  <i class="fas fa-users"></i>
-                 <span>User List</span></a>
+                 <span>Daftar Pengguna</span></a>
          </li>
 
          <!-- Nav Item - Profile Admin -->
-         <li class="nav-item <?= ($title == 'My Profile') ? 'active' : ''; ?>">
+         <li class="nav-item <?= ($title == 'Profil Saya') ? 'active' : ''; ?>">
              <a class="nav-link" href="<?= base_url('admin/profile'); ?>">
                  <i class="fas fa-user"></i>
-                 <span>My Profile</span></a>
+                 <span>Profil Saya</span></a>
          </li>
 
          <!-- Nav Item - Hasil Mining -->
@@ -49,7 +49,7 @@
          <li class="nav-item <?= ($title == 'Management Data' || $title == 'Data Gejala' || $title == 'Data Penyakit' || $title == 'Data Sample') ? 'active' : ''; ?>">
              <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
                  <i class="fas fa-tasks"></i>
-                 <span>Management Data</span>
+                 <span>Kelola Data</span>
              </a>
              <div id="collapseThree" class="collapse <?= ($title == 'Management Data' || $title == 'Data Gejala' || $title == 'Data Penyakit' || $title == 'Data Sample') ? 'show' : ''; ?>" aria-labelledby="headingThree" data-parent="#accordionSidebar">
                  <div class="bg-white py-2 collapse-inner rounded">
@@ -64,7 +64,7 @@
           <li class="nav-item <?= ($title == 'Decision Tree') ? 'active' : ''; ?>">
               <a class="nav-link" href="<?= base_url('admin/decisiontree'); ?>">
                   <i class="fas fa-code-branch"></i>
-                  <span>Decision Tree</span></a>
+                  <span>Pohon Keputusan</span></a>
           </li>
 
           <li class="nav-item <?= ($title == 'Data Artikel') ? 'active' : ''; ?>">
@@ -90,7 +90,7 @@
          <li class="nav-item <?= ($title == 'Diagnosis') ? 'active' : ''; ?>">
              <a class="nav-link" href="<?= base_url('user/diagnosis'); ?>">
                  <i class="fas fa-stethoscope"></i>
-                 <span>Consultation</span></a>
+                 <span>Konsultasi</span></a>
          </li>
 
 
@@ -100,10 +100,10 @@
 
      <?php if (in_groups('user')) : ?>
          <!-- Nav Item - My Profile -->
-         <li class="nav-item <?= ($title == 'My Profile') ? 'active' : ''; ?>">
+         <li class="nav-item <?= ($title == 'Profil Saya') ? 'active' : ''; ?>">
              <a class="nav-link" href="<?= base_url('user/profile'); ?>">
                  <i class="fas fa-user"></i>
-                 <span>My Profile</span></a>
+                 <span>Profil Saya</span></a>
          </li>
      <?php endif; ?>
 
@@ -111,7 +111,7 @@
      <li class="nav-item">
          <a class="nav-link" href="#" data-toggle="modal" data-target="#logoutModal">
              <i class="fas fa-sign-out-alt"></i>
-             <span>Logout</span></a>
+             <span>Keluar</span></a>
      </li>
 
      <!-- Divider -->
@@ -119,7 +119,7 @@
 
      <!-- Sidebar Toggler (Sidebar) -->
      <div class="text-center d-none d-md-inline">
-         <button class="rounded-circle border-0" id="sidebarToggle"></button>
+         <button class="rounded-circle border-0" id="sidebarToggle" type="button" aria-label="Perkecil atau tampilkan menu"></button>
      </div>
 
  </ul>

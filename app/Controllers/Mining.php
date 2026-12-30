@@ -3,23 +3,26 @@
 namespace App\Controllers;
 
 use App\Models\miningModel;
+use App\Services\C45Calculator;
 
 class Mining extends BaseController
 {
     protected $db;
     protected $miningModel;
+    protected $calculator;
 
     public function __construct()
     {
         $this->db = \Config\Database::connect();
         $this->miningModel = new miningModel();
+        $this->calculator = new C45Calculator();
     }
 
     public function hitung()
     {
         $dataset = $this->buildDataset();
-        $atributCount = count($this->getAttributeCategories($dataset['instances']));
-        $calc = $this->calculateC45($dataset['instances']);
+        $atributCount = count($this->calculator->getAttributeCategories($dataset['instances']));
+        $calc = $this->calculator->calculate($dataset['instances']);
 
         $data = [
             'title' => 'Data Mining - Perhitungan C4.5',
@@ -29,6 +32,7 @@ class Mining extends BaseController
             'gejalaInfo' => $dataset['gejalaInfo'],
             'penyakitInfo' => $dataset['penyakitInfo'],
             'calc' => $calc,
+            'selectedAttribute' => $this->calculator->chooseBestAttribute($calc['attributes']),
         ];
 
         return view('admin/hasilmining', $data);
@@ -36,17 +40,23 @@ class Mining extends BaseController
 
     public function mining()
     {
+        $this->db->transStart();
         $this->miningModel->clearDecisionTree();
-        $this->miningModel->clearMiningSample();
+
+        if ($this->db->table('mining_sample')->countAllResults() === 0
+            && $this->miningModel->countDataSample() > 0) {
+            $this->miningModel->startMiningSample();
+        }
 
         $dataset = $this->buildDataset();
         $instances = $dataset['instances'];
-        $attributes = $this->getAttributeCategories($instances);
+        $attributes = $this->calculator->getAttributeCategories($instances);
 
-        $tree = $this->buildTree($instances, $attributes, $dataset);
+        $tree = $this->calculator->buildTree($instances, $attributes);
         $this->saveTree($tree, $dataset);
 
         $this->storeRootCalculations($instances);
+        $this->db->transComplete();
 
         if ($this->request->isAJAX()) {
             return $this->ajaxResponse(['message' => 'Pohon keputusan berhasil dibuat']);
@@ -57,9 +67,11 @@ class Mining extends BaseController
 
     public function kosong()
     {
+        $this->db->transStart();
         $this->miningModel->clearDecisionTree();
         $this->miningModel->clearMiningSample();
         $this->miningModel->startMiningSample();
+        $this->db->transComplete();
 
         if ($this->request->isAJAX()) {
             return $this->ajaxResponse(['message' => 'Data sample berhasil dikosongkan']);
@@ -72,7 +84,7 @@ class Mining extends BaseController
     {
         $rows = $this->db->query(
             "SELECT s.id_sample, s.id_gejala, s.id_penyakit, g.kategori, g.gejala, p.penyakit
-             FROM data_sample s
+             FROM mining_sample s
              JOIN data_gejala g ON s.id_gejala = g.id_gejala
              JOIN data_penyakit p ON s.id_penyakit = p.id_penyakit
              ORDER BY s.id_penyakit, s.id_sample"
@@ -135,172 +147,6 @@ class Mining extends BaseController
         return $n;
     }
 
-    private function getAttributeCategories(array $instances): array
-    {
-        $cats = [];
-        foreach ($instances as $inst) {
-            foreach ($inst['attrs'] as $kategori => $gid) {
-                if ($gid !== null) {
-                    $cats[$kategori] = true;
-                }
-            }
-        }
-        $categories = array_keys($cats);
-        sort($categories);
-        return $categories;
-    }
-
-    private function entropy(array $instances): float
-    {
-        $total = count($instances);
-        if ($total === 0) {
-            return 0.0;
-        }
-        $counts = [];
-        foreach ($instances as $inst) {
-            $counts[$inst['penyakit']] = ($counts[$inst['penyakit']] ?? 0) + 1;
-        }
-        $entropy = 0.0;
-        foreach ($counts as $count) {
-            $p = $count / $total;
-            if ($p > 0) {
-                $entropy -= $p * log($p, 2);
-            }
-        }
-        return $entropy;
-    }
-
-    private function classDistribution(array $instances): array
-    {
-        $dist = [];
-        foreach ($instances as $inst) {
-            $dist[$inst['penyakit']] = ($dist[$inst['penyakit']] ?? 0) + 1;
-        }
-        return $dist;
-    }
-
-    private function calculateC45(array $instances, ?array $attributes = null): array
-    {
-        if ($attributes === null) {
-            $attributes = $this->getAttributeCategories($instances);
-        }
-        $totalEntropy = $this->entropy($instances);
-        $total = count($instances);
-        $result = [
-            'totalEntropy' => $totalEntropy,
-            'total' => $total,
-            'distribution' => $this->classDistribution($instances),
-            'attributes' => [],
-        ];
-
-        foreach ($attributes as $attr) {
-            $groups = [];
-            $knownCount = 0;
-            foreach ($instances as $inst) {
-                $gid = $inst['attrs'][$attr] ?? null;
-                if ($gid === null) {
-                    continue;
-                }
-                $groups[$gid][] = $inst;
-                $knownCount++;
-            }
-            if ($knownCount === 0 || count($groups) <= 1) {
-                $result['attributes'][$attr] = [
-                    'gain' => 0.0,
-                    'splitInfo' => 0.0,
-                    'gainRatio' => 0.0,
-                    'info' => $totalEntropy,
-                    'values' => [],
-                ];
-                continue;
-            }
-
-            $info = 0.0;
-            $splitInfo = 0.0;
-            $values = [];
-            foreach ($groups as $gid => $subset) {
-                $subsetCount = count($subset);
-                $p = $subsetCount / $knownCount;
-                $subsetEntropy = $this->entropy($subset);
-                $info += $p * $subsetEntropy;
-                if ($p > 0) {
-                    $splitInfo -= $p * log($p, 2);
-                }
-                $values[$gid] = [
-                    'count' => $subsetCount,
-                    'entropy' => $subsetEntropy,
-                    'distribution' => $this->classDistribution($subset),
-                ];
-            }
-            $gain = $totalEntropy - $info;
-            $gainRatio = $splitInfo > 0 ? $gain / $splitInfo : 0.0;
-            $result['attributes'][$attr] = [
-                'gain' => $gain,
-                'splitInfo' => $splitInfo,
-                'gainRatio' => $gainRatio,
-                'info' => $info,
-                'values' => $values,
-            ];
-        }
-
-        return $result;
-    }
-
-    private function buildTree(array $instances, array $attributes, array $dataset): array
-    {
-        $distribution = $this->classDistribution($instances);
-        arsort($distribution);
-        $majority = (int) array_key_first($distribution);
-
-        if (count($distribution) === 1) {
-            return ['type' => 'leaf', 'penyakit' => (int) array_key_first($distribution)];
-        }
-        if (empty($attributes) || count($instances) === 0) {
-            return ['type' => 'leaf', 'penyakit' => $majority];
-        }
-
-        $calc = $this->calculateC45($instances, $attributes);
-        $bestAttr = null;
-        $best = null;
-        foreach ($calc['attributes'] as $attr => $info) {
-            if (empty($info['values'])) {
-                continue;
-            }
-            if ($best === null
-                || $info['gainRatio'] > $best['gainRatio']
-                || ($info['gainRatio'] == $best['gainRatio'] && $info['gain'] > $best['gain'])) {
-                $best = $info;
-                $bestAttr = $attr;
-            }
-        }
-
-        if ($bestAttr === null || $best['gain'] <= 0) {
-            return ['type' => 'leaf', 'penyakit' => $majority];
-        }
-
-        $node = [
-            'type' => 'node',
-            'attribute' => $bestAttr,
-            'majority' => $majority,
-            'branches' => [],
-        ];
-        $remainingAttrs = array_values(array_filter($attributes, static function ($a) use ($bestAttr) {
-            return $a !== $bestAttr;
-        }));
-
-        foreach ($best['values'] as $gid => $vinfo) {
-            $subset = [];
-            foreach ($instances as $inst) {
-                if (($inst['attrs'][$bestAttr] ?? null) == $gid) {
-                    $subset[] = $inst;
-                }
-            }
-            $node['branches'][$gid] = $this->buildTree($subset, $remainingAttrs, $dataset);
-        }
-
-        return $node;
-    }
-
     private function saveTree(array $tree, array $dataset): void
     {
         $this->persistNode($tree, [], []);
@@ -325,6 +171,10 @@ class Mining extends BaseController
         }
 
         foreach ($node['branches'] as $gid => $child) {
+            if ($gid === C45Calculator::UNKNOWN_BRANCH) {
+                continue;
+            }
+
             $gejalaInfo = $this->getGejalaInfo((int) $gid);
             $newParentIds = array_merge($parentIds, [(int) $gid]);
             $newDetailParts = array_merge($detailParts, [$gejalaInfo['label']]);
@@ -372,11 +222,15 @@ class Mining extends BaseController
         $this->miningModel->clearMiningEntropy();
         $this->miningModel->clearMiningKasus();
 
-        $calc = $this->calculateC45($instances);
+        $calc = $this->calculator->calculate($instances);
         foreach ($calc['attributes'] as $attr => $info) {
             $this->db->query("INSERT INTO gain (id, kategori, gain) VALUES (NULL, ?, ?)", [$attr, $info['gain']]);
             $this->db->query("INSERT INTO gain_ratio (id, kategori, gain_ratio) VALUES (NULL, ?, ?)", [$attr, $info['gainRatio']]);
             foreach ($info['values'] as $gid => $vinfo) {
+                if (!ctype_digit((string) $gid)) {
+                    continue;
+                }
+
                 $this->db->query("INSERT INTO entropy (id, id_gejala, entropy) VALUES (NULL, ?, ?)", [$gid, $vinfo['entropy']]);
             }
         }

@@ -49,7 +49,7 @@
                     <?php foreach ($calc['attributes'] as $attr => $info): $first=true; $rows=max(count($info['values']),1); foreach ($info['values'] as $gid => $v): ?>
                         <tr>
                             <?php if ($first): ?><td rowspan="<?= $rows; ?>"><?= esc($attr); ?></td><?php endif; ?>
-                            <td><?= esc(($gejalaInfo[$gid]['label'] ?? $gid)); ?></td>
+                            <td><?= esc($gid === \App\Services\C45Calculator::UNKNOWN_BRANCH ? 'Tidak diketahui' : ($gejalaInfo[$gid]['label'] ?? $gid)); ?></td>
                             <td><?= esc($v['count']); ?></td>
                             <td><?= number_format($v['entropy'], 6); ?></td>
                             <?php if ($first): ?>
@@ -64,10 +64,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="text-muted mb-0">Atribut terpilih (GainRatio tertinggi): <b><?php
-                $bestA=null; $best=null; foreach($calc['attributes'] as $a=>$i){ if($best===null || $i['gainRatio']>$best){$best=$i['gainRatio']; $bestA=$a;} }
-                echo esc($bestA ?? '-');
-            ?></b></p>
+            <p class="text-muted mb-0">Atribut terpilih (GainRatio tertinggi): <b><?= esc($selectedAttribute ?? '-'); ?></b></p>
         </div>
     </div>
 </div>

@@ -13,13 +13,13 @@
             foreach ($sample as $s) : ?>
                 <tr>
                     <th scope="row"><?= $i++; ?></th>
-                    <td><?= $s['kategori'] ?> <?= $s['gejala'] ?></td>
-                    <td><?= $s['penyakit'] ?></td>
+                    <td><?= esc($s['kategori']) ?> <?= esc($s['gejala']) ?></td>
+                    <td><?= esc($s['penyakit']) ?></td>
                     <td>
-                        <a href="#" class="btn btn-info btn-sm btn-edit-sample" data-id_sample="<?= $s['id_sample']; ?>" data-id_gejala="<?= $s['id_gejala']; ?>" data-id_penyakit="<?= $s['id_penyakit']; ?>">
+                        <a href="#" class="btn btn-info btn-sm btn-edit-sample" data-id_sample="<?= esc((string) $s['id_sample'], 'attr'); ?>" data-id_gejala="<?= esc((string) $s['id_gejala'], 'attr'); ?>" data-id_penyakit="<?= esc((string) $s['id_penyakit'], 'attr'); ?>">
                             Ubah
                         </a>
-                        <a href="#" class="btn btn-danger btn-sm btn-delete-sample" data-sample="<?= $s['id_sample']; ?>" data-penyakit="<?= $s['penyakit']; ?>" data-gejala="<?= $s['gejala']; ?>" data-kategori="<?= $s['kategori']; ?>">
+                        <a href="#" class="btn btn-danger btn-sm btn-delete-sample" data-sample="<?= esc((string) $s['id_sample'], 'attr'); ?>" data-penyakit="<?= esc($s['penyakit'], 'attr'); ?>" data-gejala="<?= esc($s['gejala'], 'attr'); ?>" data-kategori="<?= esc($s['kategori'], 'attr'); ?>">
                             Hapus
                         </a>
                     </td>

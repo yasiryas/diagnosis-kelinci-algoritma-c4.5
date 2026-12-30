@@ -14,14 +14,14 @@
             foreach ($penyakit as $p) : ?>
                 <tr>
                     <th scope="row"><?= $i++; ?></th>
-                    <td><?= $p['penyakit']; ?></td>
-                    <td><?= $p['obat']; ?></td>
-                    <td><?= $p['solusi']; ?></td>
+                    <td><?= esc($p['penyakit']); ?></td>
+                    <td><?= esc($p['obat']); ?></td>
+                    <td><?= esc($p['solusi']); ?></td>
                     <td>
-                        <a href="#" class="btn btn-info btn-sm btn-edit-penyakit" data-id="<?= $p['id_penyakit']; ?>" data-penyakit="<?= $p['penyakit'] ?>" data-obat="<?= $p['obat'] ?>" data-solusi="<?= $p['solusi'] ?>">
+                        <a href="#" class="btn btn-info btn-sm btn-edit-penyakit" data-id="<?= esc((string) $p['id_penyakit'], 'attr'); ?>" data-penyakit="<?= esc($p['penyakit'], 'attr') ?>" data-obat="<?= esc($p['obat'], 'attr') ?>" data-solusi="<?= esc($p['solusi'], 'attr') ?>">
                             Ubah
                         </a>
-                        <a href="#" class="btn btn-danger btn-sm btn-delete-penyakit" data-id="<?= $p['id_penyakit']; ?>" data-penyakit="<?= $p['penyakit'] ?>">
+                        <a href="#" class="btn btn-danger btn-sm btn-delete-penyakit" data-id="<?= esc((string) $p['id_penyakit'], 'attr'); ?>" data-penyakit="<?= esc($p['penyakit'], 'attr') ?>">
                             Hapus
                         </a>
                     </td>

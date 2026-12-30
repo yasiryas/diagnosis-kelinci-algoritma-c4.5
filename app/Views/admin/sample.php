@@ -16,7 +16,7 @@
                 <div class="col-6">
                     <div class="form-group mb-3">
                         <div class="mining">
-                            <button class="btn btn-primary btn-tambah-sample" data-toggle="modal">
+                            <button class="btn btn-primary btn-tambah-sample">
                                 Tambah
                             </button>
                             <form action="<?= base_url('mining/mining'); ?>" method="post" class="d-inline" data-ajax-form data-ajax-url="<?= base_url('mining/mining'); ?>" data-ajax-method="post" data-ajax-action="mining" data-ajax-redirect="<?= base_url('admin/decisiontree'); ?>">
@@ -31,7 +31,7 @@
                     <div class="col-mb-auto">
                         <form action="" method="GET" data-live-search data-page-param="page_sample">
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" placeholder="Cari data sample" name="keyword" value="<?= esc($keyword ?? ''); ?>">
+                                <input type="text" class="form-control" placeholder="Cari data sample" aria-label="Cari data sample" name="keyword" value="<?= esc($keyword ?? ''); ?>">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="submit" name="submit">Search</button>
                                 </div>

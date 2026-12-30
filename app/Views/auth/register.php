@@ -23,21 +23,25 @@
                                     <?= csrf_field() ?>
 
                                     <div class="form-group">
-                                        <input type="email" class="form-control form-control-user <?php if (session('errors.email')) : ?>is-invalid<?php endif ?>" name="email" placeholder="<?= lang('Auth.email') ?>" value="<?= old('email') ?>">
+                                        <label for="register-email"><?= lang('Auth.email') ?></label>
+                                        <input type="email" id="register-email" class="form-control form-control-user <?php if (session('errors.email')) : ?>is-invalid<?php endif ?>" name="email" placeholder="<?= lang('Auth.email') ?>" value="<?= old('email') ?>" autocomplete="email" aria-describedby="emailHelp" required>
                                         <small id="emailHelp" class="form-text text-muted"><?= lang('Auth.weNeverShare') ?></small>
                                     </div>
 
 
                                     <div class="form-group">
-                                        <input type="text" class="form-control form-control-user <?php if (session('errors.username')) : ?>is-invalid<?php endif ?>" name=" username" placeholder="<?= lang('Auth.username') ?>" value="<?= old('username') ?>">
+                                        <label for="register-username"><?= lang('Auth.username') ?></label>
+                                        <input type="text" id="register-username" class="form-control form-control-user <?php if (session('errors.username')) : ?>is-invalid<?php endif ?>" name="username" placeholder="<?= lang('Auth.username') ?>" value="<?= old('username') ?>" autocomplete="username" required>
                                     </div>
 
                                     <div class="form-group row">
                                         <div class="col-sm-6 mb-3 mb-sm-0">
-                                            <input type="password" class="form-control form-control-user <?php if (session('errors.password')) : ?>is-invalid<?php endif ?>" name="password" placeholder="<?= lang('Auth.password') ?>" autocomplete="off">
+                                            <label for="register-password"><?= lang('Auth.password') ?></label>
+                                            <input type="password" id="register-password" class="form-control form-control-user <?php if (session('errors.password')) : ?>is-invalid<?php endif ?>" name="password" placeholder="<?= lang('Auth.password') ?>" autocomplete="new-password" required>
                                         </div>
                                         <div class="col-sm-6">
-                                            <input type="password" class="form-control form-control-user <?php if (session('errors.pass_confirm')) : ?>is-invalid<?php endif ?>" name="pass_confirm" placeholder="<?= lang('Auth.repeatPassword') ?>" autocomplete="off">
+                                            <label for="register-pass-confirm"><?= lang('Auth.repeatPassword') ?></label>
+                                            <input type="password" id="register-pass-confirm" class="form-control form-control-user <?php if (session('errors.pass_confirm')) : ?>is-invalid<?php endif ?>" name="pass_confirm" placeholder="<?= lang('Auth.repeatPassword') ?>" autocomplete="new-password" required>
                                         </div>
                                     </div>
 

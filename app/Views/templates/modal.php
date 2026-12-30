@@ -66,7 +66,7 @@
     <script>
         $(document).ready(function() {
             // get data
-            $('.btn-tambah-gejala').on('click', function() {
+            $(document).on('click', '.btn-tambah-gejala', function() {
                 //set data
                 document.getElementById("kategori").value = "";
                 document.getElementById("gejala").value = "";
@@ -74,7 +74,7 @@
                 $('#gejalaModal').modal('show');
                 //unset session
                 const x = document.getElementById("alertGejala");
-                x.style.display = "none";
+                if (x) x.style.display = "none";
             });
         });
     </script>
@@ -132,7 +132,7 @@
     <script>
         $(document).ready(function() {
             // get data
-            $('.btn-edit-gejala').on('click', function() {
+            $(document).on('click', '.btn-edit-gejala', function() {
                 const id_gejala = $(this).data('id');
                 const kategori = $(this).data('kategori');
                 const gejala = $(this).data('gejala');
@@ -178,7 +178,7 @@
 <script>
     $(document).ready(function() {
         // get data
-        $('.btn-delete').on('click', function() {
+        $(document).on('click', '.btn-delete', function() {
             const id_gejala = $(this).data('id');
             const kategori = $(this).data('kategori');
             const gejala = $(this).data('gejala');
@@ -253,7 +253,7 @@
     <script>
         $(document).ready(function() {
             // get data
-            $('.btn-tambah-penyakit').on('click', function() {
+            $(document).on('click', '.btn-tambah-penyakit', function() {
                 //set data
                 document.getElementById("penyakit").value = "";
                 document.getElementById("obat").value = "";
@@ -262,7 +262,7 @@
                 $('#modalTambahPenyakit').modal('show');
                 //unset session
                 const x = document.getElementById("alertPenyakit");
-                x.style.display = "none";
+                if (x) x.style.display = "none";
             });
         });
     </script>
@@ -319,7 +319,7 @@
 
     <script>
         $(document).ready(function() {
-            $('.btn-edit-penyakit').on('click', function() {
+            $(document).on('click', '.btn-edit-penyakit', function() {
                 // get data
                 const id = $(this).data('id');
                 const penyakit = $(this).data('penyakit');
@@ -368,7 +368,7 @@
 </div>
 <script>
     $(document).ready(function() {
-        $('.btn-delete-penyakit').on('click', function() {
+        $(document).on('click', '.btn-delete-penyakit', function() {
             // get data
             const id_penyakit = $(this).data('id');
             const penyakit = $(this).data('penyakit');
@@ -414,7 +414,7 @@
                             <select class="custom-select" required id="sampleGejala" name="sampleGejala">
                                 <option value="">Klik untuk pilih gejala</option>
                                 <?php foreach ($gejala as $g) : ?>
-                                    <option value="<?= $g['id_gejala']; ?>"><?= $g['kategori']; ?> - <?= $g['gejala']; ?></option>
+                                    <option value="<?= esc((string) $g['id_gejala'], 'attr'); ?>"><?= esc($g['kategori']); ?> - <?= esc($g['gejala']); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <div class="invalid-feedback">Gejala harus dipilih!</div>
@@ -424,7 +424,7 @@
                             <select class="custom-select" required id="samplePenyakit" name="samplePenyakit">
                                 <option value="">Klik untuk pilih penyakit</option>
                                 <?php foreach ($penyakit as $p) : ?>
-                                    <option value="<?= $p['id_penyakit']; ?>"><?= $p['penyakit']; ?></option>
+                                    <option value="<?= esc((string) $p['id_penyakit'], 'attr'); ?>"><?= esc($p['penyakit']); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <div class="invalid-feedback">Penyakit harus dipilih!</div>
@@ -441,14 +441,14 @@
     <script>
         $(document).ready(function() {
             // get data
-            $('.btn-tambah-sample').on('click', function() {
+            $(document).on('click', '.btn-tambah-sample', function() {
                 document.getElementById("sampleGejala").value = "";
                 document.getElementById("samplePenyakit").value = "";
                 //show modal
                 $('#modalTambahSample').modal('show');
                 //unset session
                 const x = document.getElementById("alertSample");
-                x.style.display = "none";
+                if (x) x.style.display = "none";
             });
         });
     </script>
@@ -486,7 +486,7 @@
                             <select class="custom-select" required id="editSampleGejala" name="sampleGejala">
                                 <option value="">Klik untuk pilih gejala</option>
                                 <?php foreach ($gejala as $g) : ?>
-                                    <option value="<?= $g['id_gejala']; ?>"><?= $g['kategori']; ?> - <?= $g['gejala']; ?></option>
+                                    <option value="<?= esc((string) $g['id_gejala'], 'attr'); ?>"><?= esc($g['kategori']); ?> - <?= esc($g['gejala']); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <div class="invalid-feedback">Gejala harus dipilih!</div>
@@ -496,7 +496,7 @@
                             <select class="custom-select" required id="editSamplePenyakit" name="samplePenyakit">
                                 <option value="">Klik untuk pilih penyakit</option>
                                 <?php foreach ($penyakit as $p) : ?>
-                                    <option value="<?= $p['id_penyakit']; ?>"><?= $p['penyakit']; ?></option>
+                                    <option value="<?= esc((string) $p['id_penyakit'], 'attr'); ?>"><?= esc($p['penyakit']); ?></option>
                                 <?php endforeach; ?>
                             </select>
                             <div class="invalid-feedback">Penyakit harus dipilih!</div>
@@ -513,7 +513,7 @@
 
     <script>
         $(document).ready(function() {
-            $('.btn-edit-sample').on('click', function() {
+            $(document).on('click', '.btn-edit-sample', function() {
                 // get data
                 const id_sample = $(this).data('id_sample');
                 const id_gejala = $(this).data('id_gejala');
@@ -562,7 +562,7 @@
 <script>
     $(document).ready(function() {
         // get data
-        $('.btn-delete-sample').on('click', function() {
+        $(document).on('click', '.btn-delete-sample', function() {
             const id_sample = $(this).data('sample');
             const kategori = $(this).data('kategori');
             const gejala = $(this).data('gejala');
@@ -670,7 +670,7 @@
         // get data
         //enable jika menggunakan modal
         // $('.btn-diagnosis').on('click', function() {
-        $('.btn-diagnosis-enable').on('click', function() {
+        $(document).on('click', '.btn-diagnosis-enable', function() {
             const id_sample = $(this).data('sample');
             const kategori = $(this).data('kategori');
             const gejala = $(this).data('gejala');
@@ -726,7 +726,7 @@
                     </div>
                     <div class="form-group">
                         <label for="artikelPublishedAt">Diterbitkan pada</label>
-                        <input class="form-control" type="datetime-local" id="artikelPublishedAt" name="published_at">
+                        <input class="form-control" type="datetime-local" id="artikelPublishedAt" name="published_at" step="1">
                     </div>
                     <div class="form-group">
                         <label for="artikelRingkasan">Ringkasan</label>
@@ -798,7 +798,7 @@
                     </div>
                     <div class="form-group">
                         <label for="editArtikelPublishedAt">Diterbitkan pada</label>
-                        <input class="form-control" type="datetime-local" id="editArtikelPublishedAt" name="published_at">
+                        <input class="form-control" type="datetime-local" id="editArtikelPublishedAt" name="published_at" step="1">
                     </div>
                     <div class="form-group">
                         <label for="editArtikelRingkasan">Ringkasan</label>
@@ -855,12 +855,12 @@
 </div>
 <script>
     $(document).ready(function() {
-        $('.btn-tambah-artikel').on('click', function() {
+        $(document).on('click', '.btn-tambah-artikel', function() {
             document.getElementById('formArtikel').reset();
             $('#artikelModal').modal('show');
         });
 
-        $('.btn-edit-artikel').on('click', function() {
+        $(document).on('click', '.btn-edit-artikel', function() {
             const button = $(this);
             $('#editIdArtikel').val(button.data('id'));
             $('#editArtikelJudul').val(button.data('judul'));
@@ -882,7 +882,7 @@
             $('#editArtikelModal').modal('show');
         });
 
-        $('.btn-delete-artikel').on('click', function() {
+        $(document).on('click', '.btn-delete-artikel', function() {
             const button = $(this);
             $('#deleteIdArtikel').val(button.data('id'));
             $('#deleteArtikelPesan').text('Yakin ingin menghapus artikel ' + button.data('judul') + '?');

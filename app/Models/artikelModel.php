@@ -7,7 +7,7 @@ use CodeIgniter\Model;
 class artikelModel extends Model
 {
     protected $table = 'artikel';
-    protected $allowedFields = ['judul', 'slug', 'ringkasan', 'konten', 'status', 'published_at', 'gambar'];
+    protected $allowedFields = ['judul', 'slug', 'ringkasan', 'konten', 'status', 'published_at', 'gambar', 'created_at', 'updated_at'];
 
     public function getPublished(int $limit = 0, ?string $keyword = null, ?string $kategoriSlug = null): array
     {
@@ -36,7 +36,7 @@ class artikelModel extends Model
             ->where('artikel.status', 'publish')
             ->where('artikel.slug', $slug)
             ->get()
-            ->getFirstRowArray();
+            ->getRowArray();
 
         return $row ?? null;
     }
@@ -85,7 +85,7 @@ class artikelModel extends Model
         $row = $this->db->table('artikel')
             ->where('id', (int) $id)
             ->get()
-            ->getFirstRowArray();
+            ->getRowArray();
 
         return $row ?? null;
     }
@@ -95,7 +95,7 @@ class artikelModel extends Model
         $row = $this->db->table('artikel')
             ->where('slug', $slug)
             ->get()
-            ->getFirstRowArray();
+            ->getRowArray();
 
         return $row ?? null;
     }
@@ -128,7 +128,7 @@ class artikelModel extends Model
         }
     }
 
-private function articleQuery()
+    private function articleQuery()
     {
         return $this->db->table('artikel')
             ->select('artikel.id, artikel.judul, artikel.slug, artikel.ringkasan, artikel.konten, artikel.status, artikel.published_at, artikel.gambar, kategori_artikel.nama AS nama_kategori, kategori_artikel.id AS kategori_id')

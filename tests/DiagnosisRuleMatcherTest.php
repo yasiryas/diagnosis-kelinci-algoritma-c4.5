@@ -42,4 +42,30 @@ final class DiagnosisRuleMatcherTest
 
         expectNull($result, 'Empty selection must not match');
     }
+
+    public function testUsesAkarAsTieBreakerForEquallyConfidentRules(): void
+    {
+        $matcher = new App\Services\DiagnosisRuleMatcher();
+        $rules = [
+            ['parent' => '1 2', 'akar' => 'B', 'keputusan' => 4],
+            ['parent' => '2 1', 'akar' => 'A', 'keputusan' => 4],
+        ];
+
+        $result = $matcher->match(['2', '1'], $rules);
+
+        expectSame('A', $result['akar'], 'Akar harus memecahkan tie secara deterministik.');
+    }
+
+    public function testUsesSmallestDecisionAsFinalTieBreaker(): void
+    {
+        $matcher = new App\Services\DiagnosisRuleMatcher();
+        $rules = [
+            ['parent' => '1 2', 'akar' => 'A', 'keputusan' => 7],
+            ['parent' => '1 2', 'akar' => 'A', 'keputusan' => 6],
+        ];
+
+        $result = $matcher->match(['2', '1'], $rules);
+
+        expectSame(6, $result['keputusan'], 'Tie akhir harus deterministik.');
+    }
 }
